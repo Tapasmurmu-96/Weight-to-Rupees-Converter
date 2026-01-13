@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waight Machine - Weight to Rupees Converter</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Custom styles for better responsiveness */
+        @media (max-width: 640px) {
+            .container-padding {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+        }
+        
+        /* Smooth transitions */
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        /* Custom focus styles */
+        input:focus, select:focus {
+            outline: none;
+            ring-width: 2px;
+            ring-color: #ef4444;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #dc2626;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b91c1c;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+    <main class="min-h-screen flex flex-col items-center justify-center container-padding py-8">
+        <div class="w-full max-w-4xl">
+            <!-- Page Header -->
+            <div class="text-center mb-10">
+                <h1 class="text-4xl md:text-5xl font-bold text-gray-900 mb-3">
+                    <i class="fas fa-weight-scale text-red-500 mr-3"></i>Waight Machine
+                </h1>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    Convert weight measurements into rupees based on current market rates. 
+                    Perfect for agricultural, industrial, and commercial weight-to-value conversions.
+                </p>
+            </div>
+            
+            <!-- Main Conversion Card -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100 mb-8">
+                <div class="md:flex">
+                    <!-- Input Section -->
+                    <div class="md:w-1/2 p-6 md:p-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                            <i class="fas fa-calculator text-red-500 mr-3"></i> Conversion Input
+                        </h2>
+                        
+                        <!-- Weight Input -->
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="weight">
+                                <i class="fas fa-weight-hanging text-gray-500 mr-1"></i> Weight Amount
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    id="weight" 
+                                    min="0" 
+                                    step="0.01"
+                                    value="10"
+                                    class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:border-red-400 focus:ring-2 focus:ring-red-200 transition-all"
+                                    placeholder="Enter weight"
+                                >
+                                <div class="absolute left-3 top-3 text-gray-500">
+                                    <i class="fas fa-weight-scale"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Unit Selection -->
+                        <div class="mb-6">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="unit">
+                                <i class="fas fa-ruler text-gray-500 mr-1"></i> Weight Unit
+                            </label>
+                            <div class="relative">
+                                <select 
+                                    id="unit" 
+                                    class="w-full p-3 pl-10 border border-gray-300 rounded-lg appearance-none focus:border-red-400 focus:ring-2 focus:ring-red-200 transition-all"
+                                >
+                                    <option value="kg">Kilograms (kg)</option>
+                                    <option value="g">Grams (g)</option>
+                                    <option value="lb">Pounds (lb)</option>
+                                    <option value="ton">Metric Tons (ton)</option>
+                                    <option value="quintal">Quintal (100 kg)</option>
+                                </select>
+                                <div class="absolute left-3 top-3 text-gray-500">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <div class="absolute right-3 top-3 text-gray-500 pointer-events-none">
+                                    <i class="fas fa-chevron-down"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rate per Unit -->
+                        <div class="mb-8">
+                            <label class="block text-gray-700 text-sm font-medium mb-2" for="rate">
+                                <i class="fas fa-indian-rupee-sign text-gray-500 mr-1"></i> Rate per Unit (₹)
+                            </label>
+                            <div class="relative">
+                                <input 
+                                    type="number" 
+                                    id="rate" 
+                                    min="0" 
+                                    step="0.01"
+                                    value="50"
+                                    class="w-full p-3 pl-10 border border-gray-300 rounded-lg focus:border-red-400 focus:ring-2 focus:ring-red-200 transition-all"
+                                    placeholder="Enter rate per unit"
+                                >
+                                <div class="absolute left-3 top-3 text-gray-500">
+                                    <i class="fas fa-tag"></i>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Convert Button -->
+                        <button 
+                            id="convertBtn"
+                            class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-4 rounded-lg transition-all flex items-center justify-center shadow-md hover:shadow-lg"
+                        >
+                            <i class="fas fa-exchange-alt mr-3"></i> Convert to Rupees
+                        </button>
+                    </div>
+                    
+                    <!-- Output Section -->
+                    <div class="md:w-1/2 bg-gradient-to-br from-red-50 to-gray-50 p-6 md:p-8 border-t md:border-t-0 md:border-l border-gray-100">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                            <i class="fas fa-coins text-red-500 mr-3"></i> Conversion Result
+                        </h2>
+                        
+                        <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 mb-6">
+                            <div class="text-center">
+                                <div class="text-gray-500 text-sm font-medium mb-2">TOTAL VALUE</div>
+                                <div id="result" class="text-5xl font-bold text-gray-900 mb-3">₹ 500.00</div>
+                                <div class="text-gray-600 text-sm">
+                                    <span id="weightDisplay">10 kg</span> × <span id="rateDisplay">₹ 50.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Conversion Details -->
+                        <div class="mb-6">
+                            <h3 class="text-lg font-medium text-gray-900 mb-4 flex items-center">
+                                <i class="fas fa-info-circle text-red-500 mr-2"></i> Conversion Details
+                            </h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="text-gray-600">Weight</span>
+                                    <span id="detailWeight" class="font-medium">10.00 kg</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="text-gray-600">Rate per kg</span>
+                                    <span id="detailRate" class="font-medium">₹ 50.00</span>
+                                </div>
+                                <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                                    <span class="text-gray-600">Base Unit</span>
+                                    <span class="font-medium">Kilogram (kg)</span>
+                                </div>
+                                <div class="flex justify-between items-center pt-2">
+                                    <span class="text-gray-600 font-medium">Total Value</span>
+                                    <span id="detailTotal" class="font-bold text-red-600">₹ 500.00</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Rate Examples -->
+                        <div>
+                            <h3 class="text-lg font-medium text-gray-900 mb-3 flex items-center">
+                                <i class="fas fa-bolt text-red-500 mr-2"></i> Quick Rates
+                            </h3>
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="quick-rate bg-gray-100 hover:bg-red-50 text-gray-700 py-2 px-3 rounded-lg text-sm transition-all border border-gray-200" data-rate="45">
+                                    Rice: ₹45/kg
+                                </button>
+                                <button class="quick-rate bg-gray-100 hover:bg-red-50 text-gray-700 py-2 px-3 rounded-lg text-sm transition-all border border-gray-200" data-rate="65">
+                                    Wheat: ₹65/kg
+                                </button>
+                                <button class="quick-rate bg-gray-100 hover:bg-red-50 text-gray-700 py-2 px-3 rounded-lg text-sm transition-all border border-gray-200" data-rate="200">
+                                    Sugar: ₹200/kg
+                                </button>
+                                <button class="quick-rate bg-gray-100 hover:bg-red-50 text-gray-700 py-2 px-3 rounded-lg text-sm transition-all border border-gray-200" data-rate="350">
+                                    Steel: ₹350/kg
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Conversion Table -->
+            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
+                <div class="p-6 md:p-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6 flex items-center">
+                        <i class="fas fa-table text-red-500 mr-3"></i> Common Weight Conversions
+                    </h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-gray-700">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="py-3 px-4 text-left font-medium text-gray-900 rounded-tl-lg">Unit</th>
+                                    <th class="py-3 px-4 text-left font-medium text-gray-900">Equal to Kilograms</th>
+                                    <th class="py-3 px-4 text-left font-medium text-gray-900">Example (₹50/kg)</th>
+                                    <th class="py-3 px-4 text-left font-medium text-gray-900 rounded-tr-lg">Conversion Formula</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr>
+                                    <td class="py-3 px-4 font-medium">Gram (g)</td>
+                                    <td class="py-3 px-4">0.001 kg</td>
+                                    <td class="py-3 px-4">₹ 0.05 per gram</td>
+                                    <td class="py-3 px-4">g ÷ 1000 = kg</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="py-3 px-4 font-medium">Kilogram (kg)</td>
+                                    <td class="py-3 px-4">1 kg</td>
+                                    <td class="py-3 px-4">₹ 50.00 per kg</td>
+                                    <td class="py-3 px-4">kg × 1 = kg</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-medium">Pound (lb)</td>
+                                    <td class="py-3 px-4">0.453592 kg</td>
+                                    <td class="py-3 px-4">₹ 22.68 per lb</td>
+                                    <td class="py-3 px-4">lb × 0.453592 = kg</td>
+                                </tr>
+                                <tr class="bg-gray-50">
+                                    <td class="py-3 px-4 font-medium">Quintal</td>
+                                    <td class="py-3 px-4">100 kg</td>
+                                    <td class="py-3 px-4">₹ 5,000 per quintal</td>
+                                    <td class="py-3 px-4">Quintal × 100 = kg</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-3 px-4 font-medium">Metric Ton</td>
+                                    <td class="py-3 px-4">1000 kg</td>
+                                    <td class="py-3 px-4">₹ 50,000 per ton</td>
+                                    <td class="py-3 px-4">Ton × 1000 = kg</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="mt-6 text-sm text-gray-500 flex items-center">
+                        <i class="fas fa-lightbulb text-red-500 mr-2"></i>
+                        <span>All conversions are calculated based on the rate per kilogram. The system automatically converts your selected unit to kilograms first. For any Website or Tools contact me +91 8016925494</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Footer Note -->
+            <div class="text-center mt-8 text-gray-500 text-sm">
+                <p>
+                    <i class="fas fa-copyright mr-1"></i>All Reserved Waight Machine - Weight to Rupees Converter 
+                    | Made by  <i class="fas fa-heart text-red-500 mx-1"></i> Tapas Murmu. This tools design for accurate weight-to-value calculations
+                </p>
+
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // DOM Elements
+        const weightInput = document.getElementById('weight');
+        const unitSelect = document.getElementById('unit');
+        const rateInput = document.getElementById('rate');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultDisplay = document.getElementById('result');
+        const weightDisplay = document.getElementById('weightDisplay');
+        const rateDisplay = document.getElementById('rateDisplay');
+        const detailWeight = document.getElementById('detailWeight');
+        const detailRate = document.getElementById('detailRate');
+        const detailTotal = document.getElementById('detailTotal');
+        const quickRateButtons = document.querySelectorAll('.quick-rate');
+        
+        // Conversion factors to kilograms
+        const unitConversions = {
+            'kg': 1,
+            'g': 0.001,
+            'lb': 0.453592,
+            'ton': 1000,
+            'quintal': 100
+        };
+        
+        // Unit labels for display
+        const unitLabels = {
+            'kg': 'kg',
+            'g': 'g',
+            'lb': 'lb',
+            'ton': 'ton',
+            'quintal': 'quintal'
+        };
+        
+        // Unit full names for display
+        const unitFullNames = {
+            'kg': 'Kilograms',
+            'g': 'Grams',
+            'lb': 'Pounds',
+            'ton': 'Metric Tons',
+            'quintal': 'Quintal'
+        };
+        
+        // Format currency in Indian Rupees
+        function formatCurrency(amount) {
+            return '₹ ' + parseFloat(amount).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Format weight with commas for thousands
+        function formatWeight(weight) {
+            return parseFloat(weight).toFixed(2).replace(/\d(?=(\d{3})+\.)/g, '$&,');
+        }
+        
+        // Perform conversion
+        function convertWeightToRupees() {
+            // Get input values
+            const weight = parseFloat(weightInput.value) || 0;
+            const unit = unitSelect.value;
+            const rate = parseFloat(rateInput.value) || 0;
+            
+            // Convert weight to kilograms
+            const weightInKg = weight * unitConversions[unit];
+            
+            // Calculate total value
+            const totalValue = weightInKg * rate;
+            
+            // Update displays
+            resultDisplay.textContent = formatCurrency(totalValue);
+            weightDisplay.textContent = `${formatWeight(weight)} ${unitLabels[unit]}`;
+            rateDisplay.textContent = `${formatCurrency(rate)} per ${unitLabels[unit]}`;
+            
+            // Update details
+            detailWeight.textContent = `${formatWeight(weightInKg)} kg`;
+            detailRate.textContent = `${formatCurrency(rate)} per kg`;
+            detailTotal.textContent = formatCurrency(totalValue);
+        }
+        
+        // Set quick rate from button
+        function setQuickRate(rate) {
+            rateInput.value = rate;
+            convertWeightToRupees();
+            
+            // Highlight the clicked button
+            quickRateButtons.forEach(btn => {
+                btn.classList.remove('bg-red-100', 'border-red-300', 'text-red-700');
+                btn.classList.add('bg-gray-100', 'border-gray-200', 'text-gray-700');
+            });
+            
+            event.target.classList.remove('bg-gray-100', 'border-gray-200', 'text-gray-700');
+            event.target.classList.add('bg-red-100', 'border-red-300', 'text-red-700');
+        }
+        
+        // Initialize with default conversion
+        document.addEventListener('DOMContentLoaded', function() {
+            convertWeightToRupees();
+        });
+        
+        // Event Listeners
+        convertBtn.addEventListener('click', convertWeightToRupees);
+        
+        weightInput.addEventListener('input', convertWeightToRupees);
+        unitSelect.addEventListener('change', convertWeightToRupees);
+        rateInput.addEventListener('input', convertWeightToRupees);
+        
+        // Quick rate buttons
+        quickRateButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                setQuickRate(parseFloat(this.getAttribute('data-rate')));
+            });
+        });
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl+Enter or Cmd+Enter to convert
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                convertWeightToRupees();
+            }
+            
+            // Escape to clear inputs
+            if (event.key === 'Escape') {
+                weightInput.value = '';
+                rateInput.value = '';
+                convertWeightToRupees();
+            }
+        });
+        
+        // Input validation
+        weightInput.addEventListener('blur', function() {
+            if (this.value < 0) this.value = 0;
+            if (this.value > 1000000) this.value = 1000000;
+            convertWeightToRupees();
+        });
+        
+        rateInput.addEventListener('blur', function() {
+            if (this.value < 0) this.value = 0;
+            if (this.value > 100000) this.value = 100000;
+            convertWeightToRupees();
+        });
+    </script>
+</body>
+</html>
